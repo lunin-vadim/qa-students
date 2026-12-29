@@ -1,0 +1,17 @@
+{
+  "name": "test-bereg-hotel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный сервис бронирования отеля «Тестовый берег» для курса по тестированию",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node build/stand-1.4.0.js",
+    "start:fixed": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

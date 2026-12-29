@@ -1,0 +1,19 @@
+# Два стенда одного сервиса:
+#   test  — http://localhost:3000, версия 1.4.0 (готовая сборка build/stand-1.4.0.js)
+#   stage — http://localhost:3001, версия 1.4.1 после фиксов (src/server.js)
+# Запуск: docker compose up --build
+
+services:
+  test:
+    build: ./app
+    command: ["node", "build/stand-1.4.0.js"]
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  stage:
+    build: ./app
+    command: ["node", "src/server.js"]
+    ports:
+      - "3001:3000"
+    restart: unless-stopped

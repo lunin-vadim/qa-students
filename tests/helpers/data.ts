@@ -1,0 +1,60 @@
+import { APIRequestContext, expect } from '@playwright/test';
+
+export type Booking = {
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email?: string;
+  club?: boolean;
+  totalprice: number | string;
+  depositpaid: boolean;
+  bookingdates: { checkin: string; checkout: string };
+  additionalneeds?: string;
+};
+
+/** Дата через N дней от фиксированной точки — тесты не зависят от «сегодня». */
+export function day(offset: number): string {
+  const d = new Date(Date.UTC(2027, 2, 1 + offset));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Корректная бронь на `nights` ночей. Поля можно переопределить. */
+export function validBooking(overrides: Partial<Booking> = {}, nights = 8): Booking {
+  return {
+    firstname: 'Анна',
+    lastname: 'Ли',
+    phone: '+375291234567',
+    email: 'anna@example.com',
+    club: false,
+    totalprice: nights * 50,
+    depositpaid: true,
+    bookingdates: { checkin: day(9), checkout: day(9 + nights) },
+    additionalneeds: 'Завтрак',
+    ...overrides,
+  };
+}
+
+/** Имя с случайным хвостом из букв: поиск по нему не зацепит чужие брони. */
+export function uniqueName(base: string): string {
+  const letters = 'абвгдежзиклмнопрстуфхцчшщэюя';
+  let tail = '';
+  for (let i = 0; i < 6; i++) tail += letters[Math.floor(Math.random() * letters.length)];
+  return base + tail;
+}
+
+export async function getToken(request: APIRequestContext, username = 'admin', password = 'password123') {
+  const res = await request.post('/auth', { data: { username, password } });
+  const body = await res.json();
+  expect(body.token, `не удалось получить токен для ${username}`).toBeTruthy();
+  return body.token as string;
+}
+
+export async function createBooking(request: APIRequestContext, booking: Booking = validBooking(), token?: string) {
+  const res = await request.post('/booking', {
+    data: booking,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  expect(res.status(), 'бронь должна создаться').toBe(200);
+  const body = await res.json();
+  return body.bookingid as number;
+}

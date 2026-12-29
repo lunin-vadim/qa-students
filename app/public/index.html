@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отель «Тестовый берег» — бронирование</title>
+  <meta name="theme-color" content="#0f2433">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2433'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23d9b77a'/%3E%3Cpath d='M5 21c3.5-2.4 7.5-2.4 11 0s7.5 2.4 11 0' stroke='%23f6f1e7' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+</head>
+<body class="home">
+  <header class="top">
+    <a class="logo" href="/" aria-label="Тестовый берег — на главную">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="6"/><path d="M4 21c3.8-2.6 8.2-2.6 12 0s8.2 2.6 12 0M7 26c3-1.8 6-1.8 9 0s6 1.8 9 0"/></svg>
+      <span class="logo-text">Тестовый берег<small>бутик-отель у моря</small></span>
+    </a>
+    <nav><a href="/" aria-current="page">Бронирование</a><a href="/admin.html">Для персонала</a></nav>
+  </header>
+
+  <main class="stage">
+    <svg class="hero-art" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0c1f2d"/>
+          <stop offset=".45" stop-color="#21495d"/>
+          <stop offset=".78" stop-color="#b89a7c"/>
+          <stop offset="1" stop-color="#ecd3aa"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b5568"/>
+          <stop offset="1" stop-color="#0c1f2d"/>
+        </linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff6e2"/>
+          <stop offset=".6" stop-color="#f3d39c"/>
+          <stop offset="1" stop-color="#f3d39c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="430" fill="url(#sky)"/>
+      <g class="sun">
+      <circle cx="730" cy="414" r="150" fill="url(#sun)" opacity=".5"/>
+      <circle cx="730" cy="414" r="54" fill="#f8e2b6"/>
+      </g>
+      <path d="M0 418 C120 404 220 400 320 410 S470 424 520 430 L0 430Z" fill="#163447" opacity=".8"/>
+      <rect y="428" width="1440" height="212" fill="url(#sea)"/>
+      <g class="sun" fill="#f8e2b6">
+        <rect x="670" y="440" width="120" height="3" rx="1.5" opacity=".65"/>
+        <rect x="688" y="456" width="84" height="3" rx="1.5" opacity=".5"/>
+        <rect x="701" y="474" width="58" height="3" rx="1.5" opacity=".36"/>
+        <rect x="711" y="494" width="38" height="3" rx="1.5" opacity=".24"/>
+        <rect x="718" y="516" width="24" height="3" rx="1.5" opacity=".15"/>
+      </g>
+    </svg>
+
+    <div class="stage-grid">
+      <section class="intro">
+        <p class="eyebrow">Бутик-отель на побережье</p>
+        <h1>Забронируйте номер у моря</h1>
+        <p class="lead">Стандартный номер — 50 BYN за ночь. Участникам клуба гостей — скидка 5%, а от 7 ночей — 10%.</p>
+
+        <dl class="facts">
+          <div><dt>50 BYN</dt><dd>за ночь в стандартном номере</dd></div>
+          <div><dt>5% / 10%</dt><dd>скидка клуба гостей, 10% — от 7 ночей</dd></div>
+          <div><dt>1–30</dt><dd>ночей — срок одной брони</dd></div>
+        </dl>
+
+        <aside class="terms">
+          <h2>Условия бронирования</h2>
+          <ul>
+            <li>Выезд — позже заезда, от 1 до 30 ночей включительно.</li>
+            <li>Цена появляется сразу, как только выбраны обе даты.</li>
+            <li>Скидки клуба не суммируются.</li>
+            <li>Предоплата — по желанию, можно внести при заселении.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <form id="booking-form" class="card booking" novalidate>
+        <header class="card-head">
+          <p class="eyebrow">Онлайн-бронирование</p>
+          <h2>Ваше пребывание</h2>
+        </header>
+
+        <fieldset>
+          <legend><span>1</span>Гость</legend>
+          <div class="row">
+            <label>Имя<input name="firstname" data-testid="firstname" autocomplete="given-name"></label>
+            <label>Фамилия<input name="lastname" data-testid="lastname" autocomplete="family-name"></label>
+          </div>
+          <div class="row">
+            <label>Телефон<input name="phone" data-testid="phone" placeholder="+375291234567" autocomplete="tel" inputmode="tel"></label>
+            <label><span>Email <span class="opt">необязательно</span></span><input name="email" data-testid="email" type="email" autocomplete="email"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>2</span>Даты</legend>
+          <div class="row">
+            <label>Заезд<input name="checkin" data-testid="checkin" type="date"></label>
+            <label>Выезд<input name="checkout" data-testid="checkout" type="date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>3</span>Дополнительно</legend>
+          <div class="row checks">
+            <label class="check"><input type="checkbox" name="club" data-testid="club"><span>Я участник клуба гостей<small>скидка 5%, от 7 ночей — 10%</small></span></label>
+            <label class="check"><input type="checkbox" name="depositpaid" data-testid="depositpaid"><span>Внести предоплату сейчас<small>или при заселении</small></span></label>
+          </div>
+          <label><span>Пожелания <span class="opt">необязательно</span></span><textarea name="additionalneeds" data-testid="additionalneeds" rows="2" placeholder="Например, поздний заезд или номер повыше"></textarea></label>
+        </fieldset>
+
+        <div class="price" data-testid="price-box">
+          <span>Итого</span>
+          <strong data-testid="price">—</strong>
+          <small data-testid="price-details"></small>
+        </div>
+
+        <ul class="errors" data-testid="errors" hidden></ul>
+        <button type="submit" data-testid="submit">Забронировать</button>
+        <p class="message" data-testid="message" hidden></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span class="foot-brand">Тестовый берег</span>
+    <span>Учебный стенд курса по тестированию · версия <span data-testid="version"></span></span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

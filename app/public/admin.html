@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тестовый берег — для персонала</title>
+  <meta name="theme-color" content="#0f2433">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2433'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23d9b77a'/%3E%3Cpath d='M5 21c3.5-2.4 7.5-2.4 11 0s7.5 2.4 11 0' stroke='%23f6f1e7' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+</head>
+<body class="staff">
+  <header class="top">
+    <a class="logo" href="/" aria-label="Тестовый берег — на главную">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="6"/><path d="M4 21c3.8-2.6 8.2-2.6 12 0s8.2 2.6 12 0M7 26c3-1.8 6-1.8 9 0s6 1.8 9 0"/></svg>
+      <span class="logo-text">Тестовый берег<small>бутик-отель у моря</small></span>
+    </a>
+    <nav><a href="/">Бронирование</a><a href="/admin.html" aria-current="page">Для персонала</a></nav>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Служебный раздел</p>
+    <h1>Брони отеля</h1>
+
+    <form id="login" class="card login" data-testid="login-form">
+      <p class="muted">Вход только для сотрудников отеля.</p>
+      <label>Логин<input name="username" data-testid="username" autocomplete="username"></label>
+      <label>Пароль<input name="password" data-testid="password" type="password" autocomplete="current-password"></label>
+      <button type="submit" data-testid="login">Войти</button>
+      <p class="message err" data-testid="login-error" hidden>Неверный логин или пароль</p>
+    </form>
+
+    <section id="panel" hidden>
+      <p class="who">Вы вошли как <b data-testid="who"></b> · <a href="#" id="logout">выйти</a></p>
+      <p class="message err" data-testid="admin-error" hidden></p>
+      <div class="card table-card"><div class="scroll"><table class="list" data-testid="bookings">
+        <thead><tr><th>№</th><th>Гость</th><th>Телефон</th><th>Даты</th><th>Сумма</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="foot-brand">Тестовый берег</span>
+    <span>Учебный стенд курса по тестированию · версия <span data-testid="version"></span></span>
+  </footer>
+  <script src="/admin.js"></script>
+</body>
+</html>
