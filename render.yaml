@@ -1,0 +1,46 @@
+# Облачные стенды курса на Render (Blueprint).
+# Создание: Render Dashboard → New → Blueprint → выбрать этот репозиторий.
+#   qa-students-test  — версия 1.4.0 с багами (готовая сборка build/stand-1.4.0.js)
+#   qa-students-stage — версия 1.4.1 после фиксов (src/server.js)
+#
+# Пароль admin Render спросит при создании (ADMIN_PASSWORD): не оставляй password123,
+# иначе любой студент сможет сбросить общий стенд. Логин guest / guest123 остаётся.
+# Бесплатный сервис засыпает после 15 минут без запросов, просыпается около минуты,
+# при этом брони возвращаются к исходным.
+
+services:
+  - type: web
+    name: qa-students-test
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: app
+    dockerCommand: node build/stand-1.4.0.js
+    healthCheckPath: /version
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAX_BOOKINGS
+        value: 500
+      - key: RESET_INTERVAL_HOURS
+        value: 24
+      - key: RATE_LIMIT_PER_MIN
+        value: 300
+
+  - type: web
+    name: qa-students-stage
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: app
+    dockerCommand: node src/server.js
+    healthCheckPath: /version
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAX_BOOKINGS
+        value: 500
+      - key: RESET_INTERVAL_HOURS
+        value: 24
+      - key: RATE_LIMIT_PER_MIN
+        value: 300

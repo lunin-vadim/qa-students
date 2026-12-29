@@ -6,6 +6,7 @@
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
+const guard = require(path.join(__dirname, '..', 'src', 'guard.js'));
 
 const VERSION = '1.4.1';
 const PORT = Number(process.env.PORT || 3000);
@@ -14,7 +15,7 @@ const MAX_NIGHTS = 30;
 const NAME_MAX = 50;
 
 const USERS = {
-  admin: { password: 'password123', role: 'admin' },
+  admin: { password: guard.ADMIN_PASSWORD, role: 'admin' },
   guest: { password: 'guest123', role: 'guest' },
 };
 
@@ -151,6 +152,7 @@ app.use((req, res, next) => {
   res.set('X-App-Version', VERSION);
   next();
 });
+app.use(guard.rateLimiter());
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
@@ -182,6 +184,7 @@ app.post('/auth', (req, res) => {
   const { username, password } = req.body || {};
   const user = USERS[username];
   if (!user || user.password !== password) return res.status(200).json({ reason: 'Bad credentials' });
+  guard.trimTokens(tokens);
   const token = crypto.randomBytes(8).toString('hex');
   tokens.set(token, username);
   res.json({ token });
@@ -213,6 +216,7 @@ app.get('/booking/:id', (req, res) => {
 app.post('/booking', (req, res) => {
   const errors = validateBooking(req.body);
   if (errors.length) return res.status(400).json({ errors });
+  guard.beforeCreate(bookings.size, seed);
   const booking = pick(req.body);
   const id = nextId++;
   bookings.set(id, { booking, owner: currentUser(req) || null });
@@ -274,6 +278,7 @@ app.use((err, req, res, next) => {
 });
 
 seed();
+guard.scheduleReset(seed);
 if (require.main === module) {
   app.listen(PORT, () => console.log(`Тестовый берег ${VERSION} на http://localhost:${PORT}`));
 }
