@@ -13,6 +13,13 @@ const PORT = Number(process.env.PORT || 3000);
 const PRICE_PER_NIGHT = 50;
 const MAX_NIGHTS = 30;
 const NAME_MAX = 50;
+const HOTEL_TZ = process.env.HOTEL_TZ || 'Europe/Minsk';
+
+// Сегодняшняя дата по времени отеля, ГГГГ-ММ-ДД
+function hotelToday(shiftDays = 0) {
+  const d = new Date(Date.now() + shiftDays * 86400000);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: HOTEL_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
 
 const USERS = {
   admin: { password: guard.ADMIN_PASSWORD, role: 'admin' },
@@ -27,9 +34,9 @@ function seed() {
   bookings = new Map();
   nextId = 1;
   const demo = [
-    ['Ольга', 'Петрова', '+375291112233', '2027-03-10', '2027-03-12', false],
-    ['Игорь', 'Смирнов', '+375447778899', '2027-04-01', '2027-04-08', true],
-    ['Анна', 'Ли', '+375255554433', '2027-05-20', '2027-05-21', false],
+    ['Ольга', 'Петрова', '+375291112233', hotelToday(10), hotelToday(12), false],
+    ['Игорь', 'Смирнов', '+375447778899', hotelToday(30), hotelToday(37), true],
+    ['Анна', 'Ли', '+375255554433', hotelToday(60), hotelToday(61), false],
   ];
   for (const [firstname, lastname, phone, checkin, checkout, club] of demo) {
     const nights = nightsBetween(checkin, checkout);
@@ -118,6 +125,7 @@ function validateBooking(b, { partial = false } = {}) {
     else if (!validDate(d.checkin) || !validDate(d.checkout)) errors.push('bookingdates: даты в формате ГГГГ-ММ-ДД');
     else {
       const nights = nightsBetween(d.checkin, d.checkout);
+      if (d.checkin < hotelToday()) errors.push('bookingdates: заезд не раньше сегодняшнего дня');
       if (nights === 0) errors.push('bookingdates: минимум одна ночь');
       else if (nights < 0) errors.push('bookingdates: выезд раньше заезда');
       else if (nights > MAX_NIGHTS) errors.push(`bookingdates: не больше ${MAX_NIGHTS} ночей`);
@@ -175,7 +183,7 @@ function requireAuth(req, res, next) {
 app.get('/ping', (req, res) => res.status(201).send('Created'));
 
 app.get('/config.js', (req, res) => {
-  res.type('application/javascript').send(`window.APP_CONFIG = ${JSON.stringify({ version: VERSION })};`);
+  res.type('application/javascript').send(`window.APP_CONFIG = ${JSON.stringify({ version: VERSION, today: hotelToday() })};`);
 });
 
 app.get('/version', (req, res) => res.json({ version: VERSION }));

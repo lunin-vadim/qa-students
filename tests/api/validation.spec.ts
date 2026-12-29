@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { validBooking, day } from '../helpers/data';
+import { validBooking, day, today } from '../helpers/data';
 
 // Классы эквивалентности и граничные значения из лекции 3.
 test.describe('Валидация: количество ночей', () => {
@@ -16,6 +16,20 @@ test.describe('Валидация: количество ночей', () => {
       expect(res.status()).toBe(status);
     });
   }
+
+  test('заезд сегодня → 200', async ({ request }) => {
+    const res = await request.post('/booking', {
+      data: validBooking({ bookingdates: { checkin: today(), checkout: today(2) } }),
+    });
+    expect(res.status()).toBe(200);
+  });
+
+  test('заезд вчера → 400', async ({ request }) => {
+    const res = await request.post('/booking', {
+      data: validBooking({ bookingdates: { checkin: today(-1), checkout: today(2) } }),
+    });
+    expect(res.status()).toBe(400);
+  });
 
   test('выезд раньше заезда → 400', async ({ request }) => {
     const res = await request.post('/booking', {

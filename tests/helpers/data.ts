@@ -12,10 +12,17 @@ export type Booking = {
   additionalneeds?: string;
 };
 
-/** Дата через N дней от фиксированной точки — тесты не зависят от «сегодня». */
+const HOTEL_TZ = process.env.HOTEL_TZ || 'Europe/Minsk';
+
+/** Сегодняшняя дата по времени отеля со сдвигом в днях, ГГГГ-ММ-ДД. */
+export function today(shiftDays = 0): string {
+  const d = new Date(Date.now() + shiftDays * 86_400_000);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: HOTEL_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
+/** Дата в будущем: через месяц от сегодня плюс N дней. Так тесты не упираются в «сегодня». */
 export function day(offset: number): string {
-  const d = new Date(Date.UTC(2027, 2, 1 + offset));
-  return d.toISOString().slice(0, 10);
+  return today(30 + offset);
 }
 
 /** Корректная бронь на `nights` ночей. Поля можно переопределить. */

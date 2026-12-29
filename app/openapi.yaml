@@ -153,5 +153,5 @@ components:
           properties:
             checkin: { type: string, format: date, example: '2027-03-10' }
             checkout: { type: string, format: date, example: '2027-03-18' }
-          description: От 1 до 30 ночей, выезд позже заезда.
+          description: Заезд не раньше сегодняшнего дня (Europe/Minsk). От 1 до 30 ночей, выезд позже заезда.
         additionalneeds: { type: string }

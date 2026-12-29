@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { day } from '../helpers/data';
+import { day, today } from '../helpers/data';
 
 async function fillForm(page: Page, opts: { checkin?: string; checkout?: string; club?: boolean; phone?: string } = {}) {
   await page.getByTestId('firstname').fill('Анна');
@@ -50,6 +50,17 @@ test.describe('Форма бронирования', () => {
     await page.getByTestId('submit').click();
     await expect(page.getByTestId('errors')).toBeVisible();
     await expect(page.getByTestId('message')).toBeHidden();
+    expect(posted).toBe(false);
+  });
+
+  test('заезд в прошлом: ошибка, бронь не создаётся', async ({ page }) => {
+    let posted = false;
+    page.on('request', (r) => {
+      if (r.url().endsWith('/booking') && r.method() === 'POST') posted = true;
+    });
+    await fillForm(page, { checkin: today(-3), checkout: today(2) });
+    await page.getByTestId('submit').click();
+    await expect(page.getByTestId('errors')).toContainText('Заезд не раньше сегодняшнего дня');
     expect(posted).toBe(false);
   });
 

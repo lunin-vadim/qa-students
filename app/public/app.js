@@ -5,6 +5,10 @@
   const form = document.getElementById('booking-form');
   const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
   $('version').textContent = cfg.version;
+  if (cfg.today) {
+    form.checkin.min = cfg.today;
+    form.checkout.min = cfg.today;
+  }
 
   const priceEl = $('price');
   const detailsEl = $('price-details');
@@ -50,6 +54,7 @@
     if (!checkin || !checkout) errs.push('Выберите даты заезда и выезда');
     else {
       const n = nights(checkin, checkout);
+      if (cfg.today && checkin < cfg.today) errs.push('Заезд не раньше сегодняшнего дня');
       if (n < 1) errs.push('Выезд должен быть позже заезда');
       if (n > 30) errs.push('Не больше 30 ночей');
     }
