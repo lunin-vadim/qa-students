@@ -8,6 +8,8 @@
     "test:api": "playwright test --project=api",
     "test:ui": "playwright test --project=ui",
     "test:stage": "BASE_URL=http://localhost:3001 playwright test",
+    "test:cloud": "BASE_URL=https://qa-students-test.onrender.com playwright test",
+    "test:cloud-stage": "BASE_URL=https://qa-students-stage.onrender.com playwright test",
     "report": "playwright show-report"
   },
   "devDependencies": {

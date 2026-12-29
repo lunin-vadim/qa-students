@@ -42,7 +42,10 @@ export function uniqueName(base: string): string {
   return base + tail;
 }
 
-export async function getToken(request: APIRequestContext, username = 'admin', password = 'password123') {
+/** Пароль admin: на облачных стендах свой, его передают через ADMIN_PASSWORD. */
+export const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'password123';
+
+export async function getToken(request: APIRequestContext, username = 'admin', password = ADMIN_PASSWORD) {
   const res = await request.post('/auth', { data: { username, password } });
   const body = await res.json();
   expect(body.token, `не удалось получить токен для ${username}`).toBeTruthy();
